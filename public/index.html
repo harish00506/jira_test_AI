@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jira AI Problem Solver</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Jira AI Problem Solver</h1>
+            <p class="subtitle">Fetch Jira issues → Generate AI solutions → Push to GitHub</p>
+        </header>
+
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="label">Jira:</span>
+                <span id="jira-status" class="status">⏳ Checking...</span>
+            </div>
+            <div class="status-item">
+                <span class="label">Groq AI:</span>
+                <span id="groq-status" class="status">⏳ Checking...</span>
+            </div>
+            <div class="status-item">
+                <span class="label">GitHub:</span>
+                <span id="github-status" class="status">⏳ Checking...</span>
+            </div>
+        </div>
+
+        <!-- <div class="webhook-setup-banner" id="webhookSetupBanner">
+            <h3>⚠️ GitHub Webhook Not Configured</h3>
+            <p>Your server is running locally and cannot receive GitHub webhooks. Follow these steps to enable automatic
+                Jira updates when PRs are merged:</p>
+            <details open>
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary-color);">📡 Step 1: Expose Your
+                    Server with ngrok</summary>
+                <div class="webhook-step">
+                    <ol>
+                        <li>Download ngrok from <a href="https://ngrok.com/download"
+                                target="_blank">https://ngrok.com/download</a></li>
+                        <li>Extract and run: <code>ngrok http 3000</code></li>
+                        <li>Copy the <strong>HTTPS URL</strong> (e.g., https://abc123.ngrok.io)</li>
+                        <li>Your webhook URL will be: <code>&lt;ngrok-url&gt;/api/webhook/github</code></li>
+                    </ol>
+                </div>
+            </details>
+            <details>
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary-color);">🔗 Step 2: Configure
+                    GitHub Webhook</summary>
+                <div class="webhook-step">
+                    <ol>
+                        <li>Go to GitHub repo → Settings → Webhooks → Add webhook</li>
+                        <li><strong>Payload URL:</strong> https://your-ngrok-url/api/webhook/github</li>
+                        <li><strong>Content type:</strong> application/json</li>
+                        <li><strong>Events:</strong> Select "Pull requests" only</li>
+                        <li><strong>Active:</strong> ✅ Checked</li>
+                        <li>Click "Add webhook"</li>
+                    </ol>
+                </div>
+            </details>
+            <details>
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary-color);">✅ Step 3: PR Title
+                    Format</summary>
+                <div class="webhook-step">
+                    <p>Your PR title MUST start with the issue key in brackets:</p>
+                    <ul style="margin-left: 20px;">
+                        <li>✅ <code>[SCRUM-13] Fix button color</code></li>
+                        <li>❌ <code>SCRUM-13 Fix button color</code> (wrong format)</li>
+                    </ul>
+                </div>
+            </details>
+        </div> -->
+
+        <main>
+            <!-- Step 1: Fetch Jira Issues -->
+            <section class="card">
+                <h2>📋 Step 1: Fetch Jira Issues</h2>
+                <div class="form-group">
+                    <label for="maxResults">Max Results:</label>
+                    <input type="number" id="maxResults" value="20" min="1" max="100">
+                </div>
+                <button id="fetchIssuesBtn" class="btn btn-primary">Fetch Issues</button>
+
+                <div id="issuesContainer" class="hidden">
+                    <h3>Select an Issue:</h3>
+                    <div id="issuesList" class="issues-list"></div>
+                </div>
+            </section>
+
+            <!-- Step 2: Selected Issue & Options -->
+            <section id="selectedIssueSection" class="card hidden">
+                <h2>🎯 Step 2: Selected Issue</h2>
+                <div id="selectedIssueDetails" class="issue-details"></div>
+
+                <button id="generateSolutionBtn" class="btn btn-success">🚀 Generate AI Solution</button>
+            </section>
+
+            <!-- Step 3: AI Solution Result -->
+            <section id="solutionSection" class="card hidden">
+                <h2>✨ Step 3: AI-Generated Solution (Auto-Committed)</h2>
+                <div id="solutionLoading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Generating solution, committing to GitHub, and creating PR...</p>
+                </div>
+
+                <div id="solutionResult" class="hidden">
+                    <div class="solution-header">
+                        <span class="badge" id="solutionIssueKey"></span>
+                        <span id="solutionTimestamp"></span>
+                    </div>
+                    <div id="solutionContent" class="solution-content"></div>
+
+                    <div id="githubResult" class="github-result hidden">
+                        <h3>📦 GitHub Integration (Automated)</h3>
+                        <div id="githubLinks"></div>
+                    </div>
+
+                    <div class="solution-meta">
+                        <small>Model: <span id="solutionModel"></span></small>
+                        <small>Tokens: <span id="solutionTokens"></span></small>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Made with ❤️ using Jira API, Groq AI, and GitHub API</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

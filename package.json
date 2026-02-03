@@ -1,0 +1,30 @@
+{
+  "name": "jira-ai-github-solver",
+  "version": "1.0.0",
+  "description": "Web app to fetch Jira issues, generate AI solutions with Groq, and push to GitHub",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "jira",
+    "ai",
+    "github",
+    "groq",
+    "automation"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "axios": "^1.6.2",
+    "@octokit/rest": "^20.0.2",
+    "dotenv": "^16.3.1",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}
