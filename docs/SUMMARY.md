@@ -11,4 +11,4 @@
 - [File Guide](reference/FILE_GUIDE.md)
 - [Status Report](reference/STATUS_REPORT.md)
 - [Workflow Diagrams](reference/WORKFLOW_DIAGRAMS.md)
-- [README](../README_NEW.md)
+- [README](reference/README_NEW.md)
